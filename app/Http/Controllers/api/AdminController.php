@@ -14,10 +14,10 @@ class AdminController extends Controller
      */
     public function index()
     {
-        $admins = Admin::all() ;
+        $admins = Admin::all();
 
 
-        return response()->json($admins) ;
+        return response()->json($admins);
     }
 
     /**
@@ -25,20 +25,17 @@ class AdminController extends Controller
      */
     public function store(AdminRequest $request)
     {
-            $admin = $request->except("_token") ;
+        $admin = $request->except("_token");
 
-       if($request->hasFile("img")){
-            $imgName =  $request->file("img")->store("images/admins" , "public") ;
+        if ($request->hasFile("img")) {
+            $imgName =  $request->file("img")->store("images/admins", "public");
 
-            $admin["img"] = $imgName ;
-
-
+            $admin["img"] = $imgName;
         }
-        Admin::create($admin) ;
+        Admin::create($admin);
         return response()->json([
             "message" => "success insert "
-        ]) ;
-
+        ]);
     }
 
     /**
@@ -46,8 +43,8 @@ class AdminController extends Controller
      */
     public function show(string $id)
     {
-        $admin =  Admin::find($id) ;
-        return response()->json($admin) ;
+        $admin =  Admin::find($id);
+        return response()->json($admin);
     }
 
     /**
@@ -55,20 +52,29 @@ class AdminController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $admin = Admin::find($id) ;
+        $admin = Admin::findOrFail($id);
 
-        if($request->hasfile("img")){
-          $imgName =  $request->file("img")->store("images/admins" , "public");
-          $request["img"] = $imgName ;
-          unlink(storage_path("app/public/" . $admin["img"] )) ;
+        $data = $request->except(["_token", "_method", "img"]);
+
+        if ($request->hasFile("img")) {
+            $imgName = $request->file("img")->store("images/admins", "public");
+            $data["img"] = $imgName;
+
+            if ($admin->img && $admin->img !== '[]') {
+                $oldPath = public_path('storage/' . $admin->img);
+                if (file_exists($oldPath) && is_file($oldPath)) {
+                    unlink($oldPath);
+                }
+            }
+        } else {
+            $data["img"] = null;
         }
 
-        $admin->update($request->except("_token" , "_method")) ;
-
+        $admin->update($data);
 
         return response()->json([
             "message" => "success update"
-        ]) ;
+        ]);
     }
 
     /**
@@ -76,9 +82,9 @@ class AdminController extends Controller
      */
     public function destroy(string $id)
     {
-        Admin::find($id)->delete() ;
+        Admin::find($id)->delete();
         return response()->json([
             "message" => "Success delete"
-        ]) ;
+        ]);
     }
 }
