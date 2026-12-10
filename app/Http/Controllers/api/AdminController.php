@@ -66,9 +66,7 @@ class AdminController extends Controller
                     unlink($oldPath);
                 }
             }
-        } else {
-            $data["img"] = null;
-        }
+        } 
 
         $admin->update($data);
 
