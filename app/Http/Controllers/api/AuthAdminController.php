@@ -20,14 +20,15 @@ class AuthAdminController extends Controller
         if (Auth::guard("hook")->attempt($admin)) {
             return response()->json([
                 "success" => true ,
-                "message" => "success auth"
-            ]);
+                "message" => "success auth" ,
+                "admin" => Auth::guard("hook")->user() 
+            ] , 200);
 
         } else {
             return response()->json([
                 "success" => false ,
                 "message" => " field auth"
-            ]);
+            ] , 402);
         }
 
 
