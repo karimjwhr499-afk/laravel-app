@@ -21,7 +21,7 @@ class AuthAdminController extends Controller
             return response()->json([
                 "success" => true ,
                 "message" => "success auth" ,
-                "admin" => Auth::guard("hook")->user() 
+                "admin" => Auth::guard("hook")->user()
             ] , 200);
 
         } else {
@@ -31,6 +31,23 @@ class AuthAdminController extends Controller
             ] , 402);
         }
 
+
+    }
+
+    public function current_admin(){
+     $admin = Auth::guard("hook")->user() ;
+
+     if($admin){
+        return response()->json([
+            "admin" => $admin ,
+        ]);
+     }
+     else {
+            return response()->json([
+                "success" => false ,
+                "message" => " field auth"
+            ] , 402);
+        }
 
     }
 
