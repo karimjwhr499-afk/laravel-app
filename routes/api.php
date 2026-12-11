@@ -23,6 +23,7 @@ Route::get('/user', function (Request $request) {
 Route::controller(AuthAdminController::class)->group(function () {
     Route::get("login/form", "login_form")->name("dashboard.login.form")->withoutMiddleware(AdminAuth::class);
     Route::post("login/check", "login_check")->name("dashboard.login.check")->withoutMiddleware(AdminAuth::class);
+     Route::get("current-admin" , "current_admin")->name("admin.current")->withoutMiddleware(AdminAuth::class) ;
     Route::get("logout", "logout")->name("dashboard.logout");
 });
 // admin api
