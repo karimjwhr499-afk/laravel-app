@@ -16,6 +16,7 @@ class AuthAdminController extends Controller
     public function login_check(Request $request)
     {
         $admin = $request->except("_token");
+        $request->session()->regenerate() ;
 
         if (Auth::guard("hook")->attempt($admin)) {
             return response()->json([

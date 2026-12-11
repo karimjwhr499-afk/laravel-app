@@ -18,7 +18,7 @@ Route::middleware(AdminAuth::class)->prefix("dashboard")->group(function(){
      Route::controller(AuthAdminController::class)->group(function(){
         Route::get("login/form" , "login_form")->name("admin.login.form")->withoutMiddleware(AdminAuth::class) ;
         Route::post("login/check" , "login_check")->name("admin.login.check")->withoutMiddleware(AdminAuth::class) ;
-        Route::get("current-admin" , "current_admin")->name("admin.current") ;
+        Route::get("current-admin" , "current_admin")->name("admin.current")->withoutMiddleware(AdminAuth::class) ;
         Route::get("logout" , "logout")->name("admin.logout") ;
      });
 
