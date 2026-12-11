@@ -66,7 +66,7 @@ class AdminController extends Controller
                     unlink($oldPath);
                 }
             }
-        } 
+        }
 
         $admin->update($data);
 

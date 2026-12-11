@@ -1,12 +1,22 @@
 <?php
+
 namespace App\Models;
+
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Admin extends Authenticatable
 {
+
     protected $fillable = [
-        'name' , 'email' , 'password' , 'phone' ,'age' , 'city' , 'role' , 'img'
+        'name',
+        'email',
+        'password',
+        'phone',
+        'age',
+        'city',
+        'role',
+        'img'
     ];
 
     protected $hidden = [
@@ -17,9 +27,8 @@ class Admin extends Authenticatable
         "password" => "hashed"
     ];
 
-    public function cart(){
-        return $this->hasMany(Cart::class) ;
+    public function cart()
+    {
+        return $this->hasMany(Cart::class);
     }
-
-
 }
