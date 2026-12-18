@@ -16,13 +16,7 @@ Route::get('/user', function (Request $request) {
 
 
 // prefix => api
-Route::middleware('auth:sanctum')->get('/current-admin', function (Request $request) {
 
-    return response()->json([
-        'success' => true,
-        'admin' => $request->user()
-    ]);
-});
 
 Route::controller(AuthAdminController::class)->group(function () {
     Route::get("login/form", "login_form")->name("dashboard.login.form")->withoutMiddleware(AdminAuth::class);

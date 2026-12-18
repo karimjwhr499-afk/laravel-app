@@ -21,13 +21,13 @@ class AuthAdminController extends Controller
 
         if (Auth::guard("hook")->attempt($admin)) {
             $admin = Auth::guard("hook")->user();
-            $token = call_user_func([$admin, 'createToken'], 'admin-token')->plainTextToken;
+            
 
             return response()->json([
                 "success" => true,
                 "message" => "success auth",
                 "admin" => $admin,
-                "token" => $token,
+
             ], 200);
         } else {
             return response()->json([
@@ -37,21 +37,6 @@ class AuthAdminController extends Controller
         }
     }
 
-    public function current_admin()
-    {
-        $admin = Auth::guard("hook")->user();
-
-        if ($admin) {
-            return response()->json([
-                "admin" => $admin,
-            ]);
-        } else {
-            return response()->json([
-                "success" => false,
-                "message" => " field auth"
-            ], 402);
-        }
-    }
 
     public function logout()
     {
