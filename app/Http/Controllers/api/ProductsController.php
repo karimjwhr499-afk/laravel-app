@@ -83,20 +83,33 @@ class ProductsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        $product = Product::find($id) ;
+   public function destroy(string $id)
+{
+    $product = Product::find($id);
 
-        $images =  Img::where("product_id", $product["id"])->get(); ;
+    if (!$product) {
+        return response()->json([
+            "message" => "Product not found"
+        ], 404);
+    }
 
-        foreach($images as $img){
-            unlink(storage_path("app/public/" . $img["ImgName"])) ;
+    $images = Img::where("product_id", $product->id)->get();
+
+    foreach ($images as $img) {
+        $imagePath = storage_path("app/public/" . $img->ImgName);
+
+        if ($img->ImgName && file_exists($imagePath)) {
+            unlink($imagePath);
         }
 
-        $product->delete() ;
-        return response()->json([
-            "message" => "success delete"
-        ]) ;
+        $img->delete(); 
     }
+
+    $product->delete();
+
+    return response()->json([
+        "message" => "success delete"
+    ]);
+}
 
 }
