@@ -17,11 +17,11 @@ class AuthAdminController extends Controller
     public function login_check(Request $request)
     {
         $admin = $request->except("_token");
-
+        $token = $admin["_token"] ; 
 
         if (Auth::guard("hook")->attempt($admin)) {
             $admin = Auth::guard("hook")->user();
-            $token = call_user_func([$admin, 'createToken'], 'admin-token')->plainTextToken;
+
 
 
             return response()->json([
