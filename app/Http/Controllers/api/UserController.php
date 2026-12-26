@@ -52,31 +52,33 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        $user = User::findOrFail($id);
+  public function update(Request $request, string $id)
+{
+    $user = User::findOrFail($id);
 
-        $data = $request->except(["_token", "_method", "img"]);
+    $data = $request->except(["_token", "_method", "img"]);
 
-        if ($request->hasFile("img")) {
-            $imgName = $request->file("img")->store("images/users", "public");
-            $user["img"] = $imgName;
+    if ($request->hasFile("img")) {
 
-            if ($user->img && $user->img !== '[]') {
-                $oldPath = public_path('storage/' . $user->img);
-                if (file_exists($oldPath) && is_file($oldPath)) {
-                    unlink($oldPath);
-                }
+        if ($user->img && $user->img !== '[]') {
+            $oldPath = public_path('storage/' . $user->img);
+            if (file_exists($oldPath) && is_file($oldPath)) {
+                unlink($oldPath);
             }
         }
 
-        $user->update($data);
-
-        return response()->json([
-            "success" => true,
-            "message" => "success update",
-        ]);
+        
+        $imgName = $request->file("img")->store("images/users", "public");
+        $data["img"] = $imgName;
     }
+
+    $user->update($data);
+
+    return response()->json([
+        "success" => true,
+        "message" => "success update",
+    ]);
+}
 
     /**
      * Remove the specified resource from storage.
