@@ -26,6 +26,8 @@ Route::controller(AuthAdminController::class)->group(function () {
 // admin api
 Route::apiResource("admins", AdminController::class);
 
+Route::get('/admin', [AuthAdminController::class, 'admin']); // أو اسم الـ Controller عندك
+
 // 127.0.0.1:8000/api/admin (get)->index { show admins }
 // 127.0.0.1:8000/api/admin (post)->store { insert admins in DB }
 // 127.0.0.1:8000/api/admin/5 (get)->show { show one admin }

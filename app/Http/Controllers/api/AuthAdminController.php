@@ -21,7 +21,7 @@ class AuthAdminController extends Controller
 
         if (Auth::guard("hook")->attempt($admin)) {
             $admin = Auth::guard("hook")->user();
-            
+
 
             return response()->json([
                 "success" => true,
@@ -36,6 +36,21 @@ class AuthAdminController extends Controller
             ], 402);
         }
     }
+
+    public function admin()
+{
+    if (Auth::guard("hook")->check()) {
+        return response()->json([
+            "success" => true,
+            "admin" => Auth::guard("hook")->user(),
+        ], 200);
+    }
+
+    return response()->json([
+        "success" => false,
+        "message" => "Unauthenticated",
+    ], 401);
+}
 
 
     public function logout()
