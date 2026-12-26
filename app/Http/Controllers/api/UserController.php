@@ -54,18 +54,23 @@ class UserController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
 
-        if ($request->hasFile("img") and $user["img"] != null) {
-            $imgName =   $request->file("img")->store("images/users", "public");
-            $request["img"] = $imgName;
-            unlink(storage_path("app/public/" . $user["img"]));
-        } elseif($request->hasFile("img")) {
-            $imgName =   $request->file("img")->store("images/users", "public");
-            $request["img"] = $imgName;
+        $data = $request->except(["_token", "_method", "img"]);
+
+        if ($request->hasFile("img")) {
+            $imgName = $request->file("img")->store("images/users", "public");
+            $user["img"] = $imgName;
+
+            if ($user->img && $user->img !== '[]') {
+                $oldPath = public_path('storage/' . $user->img);
+                if (file_exists($oldPath) && is_file($oldPath)) {
+                    unlink($oldPath);
+                }
+            }
         }
 
-        $user->update($request->except("_token", "_method"));
+        $user->update($data);
 
         return response()->json([
             "success" => true,
