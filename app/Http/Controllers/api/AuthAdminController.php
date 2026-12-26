@@ -21,12 +21,14 @@ class AuthAdminController extends Controller
 
         if (Auth::guard("hook")->attempt($admin)) {
             $admin = Auth::guard("hook")->user();
+            $token = call_user_func([$admin, 'createToken'], 'admin-token')->plainTextToken;
 
 
             return response()->json([
                 "success" => true,
                 "message" => "success auth",
                 "admin" => $admin,
+                'token' => $token,
 
             ], 200);
         } else {
