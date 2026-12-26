@@ -17,6 +17,11 @@ Route::get('/user', function (Request $request) {
 
 // prefix => api
 
+Route::middleware(['web'])->group(function () {
+    Route::post('/login/check', [AuthAdminController::class, 'login_check']);
+    Route::get('/admin', [AuthAdminController::class, 'admin']);
+    Route::post('/logout', [AuthAdminController::class, 'logout']);
+});
 
 Route::controller(AuthAdminController::class)->group(function () {
     Route::get("login/form", "login_form")->name("dashboard.login.form")->withoutMiddleware(AdminAuth::class);
