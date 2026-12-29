@@ -2,11 +2,9 @@
 
 use App\Http\Controllers\api\AdminController;
 use App\Http\Controllers\api\AuthAdminController;
-use App\Http\Controllers\api\CartController;
 use App\Http\Controllers\api\CategoryController;
 use App\Http\Controllers\api\ProductsController;
 use App\Http\Controllers\api\UserController;
-use App\Http\Controllers\AuthAdminController as ControllersAuthAdminController;
 use App\Http\Middleware\AdminAuth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -18,11 +16,12 @@ Route::get('/user', function (Request $request) {
 
 // prefix => api
 
-Route::post('/login', [ControllersAuthAdminController::class, 'login'])->middleware('throttle:5,1');
+
+Route::post('/login', [AuthAdminController::class, 'login'])->middleware('throttle:5,1');
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', [ControllersAuthAdminController::class, 'me']);
-    Route::post('/logout', [ControllersAuthAdminController::class, 'logout']);
+    Route::get('/user', [AuthAdminController::class, 'me']);
+    Route::post('/logout', [AuthAdminController::class, 'logout']);
 });
 // admin api
 Route::apiResource("admins", AdminController::class);
@@ -49,4 +48,4 @@ Route::apiResource("users", UserController::class);
 
 // cart api
 
-Route::apiResource('carts', CartController::class);
+
