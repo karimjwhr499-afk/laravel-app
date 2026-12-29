@@ -2,56 +2,45 @@
 
 namespace App\Http\Controllers\api;
 
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthAdminController extends Controller
 {
-    public function login_form()
-    {
-        return view("dashboard.pages.login");
-    }
 
-    public function login_check(Request $request)
-    {
-        $admin = $request->except("_token");
-
-        if (Auth::guard("hook")->attempt($admin)) {
-            $admin = Auth::guard("hook")->user();
-
-
-
-            return response()->json([
-                "success" => true,
-                "message" => "success auth",
-                "admin" => $admin,
-
-            ], 200);
-        } else {
-            return response()->json([
-                "success" => false,
-                "message" => " field auth"
-            ], 402);
-        }
-    }
-
-    public function admin()
+   public function login_check(Request $request)
 {
-    if (Auth::guard("hook")->check()) {
+    $credentials = $request->only('email', 'password');
+
+    if (Auth::guard('hook')->attempt($credentials)) {
+
+        $request->session()->regenerate();
+
+        $admin = Auth::guard('hook')->user();
+
         return response()->json([
             "success" => true,
-            "admin" => Auth::guard("hook")->user(),
+            "message" => "Login successful",
+            "admin" => $admin ,
+
         ], 200);
+
     }
 
     return response()->json([
         "success" => false,
-        "message" => "Unauthenticated",
+        "message" => "Invalid email or password"
     ], 401);
 }
 
+
+    public function admin(){
+       $admin = Auth::guard('hook')->user();
+       return response()->json([
+        'admin' => $admin
+       ]);
+    }
 
     public function logout()
     {

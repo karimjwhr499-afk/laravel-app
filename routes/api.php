@@ -17,21 +17,15 @@ Route::get('/user', function (Request $request) {
 
 // prefix => api
 
-Route::middleware(['web'])->group(function () {
-    Route::post('/login/check', [AuthAdminController::class, 'login_check']);
-    Route::get('/admin', [AuthAdminController::class, 'admin']);
-    Route::post('/logout', [AuthAdminController::class, 'logout']);
-});
 
 Route::controller(AuthAdminController::class)->group(function () {
-    Route::get("login/form", "login_form")->name("dashboard.login.form")->withoutMiddleware(AdminAuth::class);
     Route::post("login/check", "login_check")->name("dashboard.login.check")->withoutMiddleware(AdminAuth::class);
     Route::get("logout", "logout")->name("dashboard.logout");
+    Route::get('/admin','admin');
 });
 // admin api
 Route::apiResource("admins", AdminController::class);
 
-Route::get('/admin', [AuthAdminController::class, 'admin']); // أو اسم الـ Controller عندك
 
 // 127.0.0.1:8000/api/admin (get)->index { show admins }
 // 127.0.0.1:8000/api/admin (post)->store { insert admins in DB }
