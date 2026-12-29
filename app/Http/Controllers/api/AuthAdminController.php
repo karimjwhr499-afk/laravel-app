@@ -1,53 +1,44 @@
 <?php
 
-namespace App\Http\Controllers\api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 
 class AuthAdminController extends Controller
 {
-
-   public function login_check(Request $request)
-{
-    $credentials = $request->only('email', 'password');
-
-    if (Auth::guard('hook')->attempt($credentials)) {
-
-        $request->session()->regenerate();
-
-        $admin = Auth::guard('hook')->user();
-
-        return response()->json([
-            "success" => true,
-            "message" => "Login successful",
-            "admin" => $admin ,
-
-        ], 200);
-
-    }
-
-    return response()->json([
-        "success" => false,
-        "message" => "Invalid email or password"
-    ], 401);
-}
-
-
-    public function admin(){
-       $admin = Auth::guard('hook')->user();
-       return response()->json([
-        'admin' => $admin
-       ]);
-    }
-
-    public function logout()
+    public function login(Request $request)
     {
-        Auth::guard("hook")->logout();
-        return response()->json([
-            "success" => true,
-            "message" => "success logout"
+        $data = $request->validate([
+            'email'    => ['required', 'email'],
+            'password' => ['required', 'string'],
         ]);
+
+        $user = User::where('email', $data['email'])->first();
+
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'email' => ['الإيميل أو الباسورد غلط'],
+            ]); // بيرجع 422
+        }
+
+        return response()->json([
+            'user'  => $user,
+            'token' => $user->createToken('dashboard', ['*'], now()->addDays(7))->plainTextToken,
+        ]);
+    }
+
+    public function me(Request $request)
+    {
+        return $request->user();
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->noContent();
     }
 }

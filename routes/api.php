@@ -6,6 +6,7 @@ use App\Http\Controllers\api\CartController;
 use App\Http\Controllers\api\CategoryController;
 use App\Http\Controllers\api\ProductsController;
 use App\Http\Controllers\api\UserController;
+use App\Http\Controllers\AuthAdminController as ControllersAuthAdminController;
 use App\Http\Middleware\AdminAuth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -17,11 +18,11 @@ Route::get('/user', function (Request $request) {
 
 // prefix => api
 
+Route::post('/login', [ControllersAuthAdminController::class, 'login'])->middleware('throttle:5,1');
 
-Route::controller(AuthAdminController::class)->group(function () {
-    Route::post("login/check", "login_check")->name("dashboard.login.check")->withoutMiddleware(AdminAuth::class);
-    Route::get("logout", "logout")->name("dashboard.logout");
-    Route::get('/admin','admin');
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [ControllersAuthAdminController::class, 'me']);
+    Route::post('/logout', [ControllersAuthAdminController::class, 'logout']);
 });
 // admin api
 Route::apiResource("admins", AdminController::class);
